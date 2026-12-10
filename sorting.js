@@ -1,29 +1,27 @@
-const swap = (inputs) => {
-  return inputs.toReversed();
-};
+const swap = (input, index) => {
+  const output = [...input];
 
-const replace = (array, index, elements) => {
-  const output = [...array];
-
-  output[index] = elements[0];
-  output[index + 1] = elements[1];
+  const x = output[index];
+  output[index] = output[index + 1];
+  output[index + 1] = x;
 
   return output;
 };
 
-const onePass = (input) => {
+const onePass = (input = []) => {
   let result = [...input];
   for (let index = 0; index < input.length - 1; index++) {
     if (result[index] > result[index + 1]) {
-      const elements = swap([result[index], result[index + 1]]);
-      result = replace(result, index, elements);
+      result = swap(result, index);
     }
   }
   return result;
 };
 
 const main = () => {
-  console.log(onePass([2, 3, 1, 2, 2]));
+  onePass();
 };
 
 main();
+
+module.exports = { onePass };
